@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Versión de prueba para la Junta: que Google no la indexe -->
+<meta name="robots" content="noindex, nofollow">
+<title>Inici · Club Esportiu Beach Tennis Torredembarra</title>
+<!--
+  Inici · Club Esportiu Beach Tennis Torredembarra
+  Versión de trabajo para revisar en el navegador y convertir después a Elementor (gratis).
+
+  Mapa de niveles para Elementor:
+    .btt-seccio  = Contenedor nivel 1 (ancho completo, con fondo). Su .btt-caixa NO es otro
+                   contenedor: es el "ancho de contenido en caja" (1140 px) del mismo contenedor.
+    .btt-fila    = Contenedor nivel 2 (fila o columna flexbox).
+    .btt-targeta / .btt-col = Contenedor nivel 3.
+    El resto son widgets nativos (se indica cuál en cada comentario).
+
+  Cabecera y pie: iguales en todas las páginas. La cabecera es SOLO VISTA PREVIA (en la web
+  la pone Astra con el menú de WordPress).
+  Tipografía PROVISIONAL: Barlow Condensed sustituye a Jersey M54 (falta archivo y licencia).
+  Fuentes autoalojadas en la carpeta fuentes/ (sin conexión a Google).
+-->
+<style>
+  /* ---------- Fuentes autoalojadas ---------- */
+  @font-face { font-family: "BTT Titols"; src: url("fuentes/barlow-condensed-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Roboto"; src: url("fuentes/roboto-300.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Roboto"; src: url("fuentes/roboto-300-italic.woff2") format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Roboto"; src: url("fuentes/roboto-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+  /* ---------- Base (en Elementor: cada valor va dentro del widget) ---------- */
+  .btt-pagina { margin: 0; font-family: "Roboto", Arial, sans-serif; font-weight: 300; font-size: 17px; line-height: 1.6; color: #2E4A57; background: #FFFFFF; }
+  .btt-pagina * { box-sizing: border-box; }
+  .btt-pagina a { color: inherit; }
+  .btt-pagina h1, .btt-pagina h2, .btt-pagina h3, .btt-pagina p { margin: 0; }
+  html { scroll-behavior: smooth; }
+
+  /* ---------- Contenedores ---------- */
+  .btt-seccio { width: 100%; padding: 56px 20px; }
+  .btt-caixa { width: 100%; max-width: 1140px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+  .btt-fila { display: flex; flex-direction: column; gap: 16px; }
+  .btt-col { display: flex; flex-direction: column; gap: 12px; }
+  .btt-targeta { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 14px; background: #E8F1F4; }
+  .btt-targeta-blanca { background: #FFFFFF; color: #2E4A57; }
+
+  /* Fondos de sección */
+  .btt-fons-blanc { background: #FFFFFF; }
+  .btt-fons-clar { background: #E8F1F4; }
+  .btt-fons-blau { background: #06455F; color: #FFFFFF; }
+
+  /* ---------- Tipografía ---------- */
+  .btt-titol-1 { font-family: "BTT Titols", "Arial Narrow", sans-serif; font-weight: 700; font-size: 44px; line-height: 1.02; color: #FFFFFF; }
+  .btt-titol-2 { font-family: "BTT Titols", "Arial Narrow", sans-serif; font-weight: 700; font-size: 36px; line-height: 1.1; color: #06455F; }
+  .btt-titol-3 { font-family: "BTT Titols", "Arial Narrow", sans-serif; font-weight: 700; font-size: 24px; line-height: 1.15; color: #06455F; }
+  .btt-xifra { font-family: "BTT Titols", "Arial Narrow", sans-serif; font-weight: 700; font-size: 40px; line-height: 1; color: #06455F; }
+  .btt-numero-pas { font-family: "BTT Titols", "Arial Narrow", sans-serif; font-weight: 700; font-size: 48px; line-height: 1; color: #C1142B; }
+  .btt-avantitol { font-family: "Roboto", Arial, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #F7E01F; }
+  .btt-meta { font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #C1142B; }
+  .btt-text-gran { font-size: 19px; line-height: 1.5; }
+  .btt-text-petit { font-size: 15px; }
+  .btt-lema { font-style: italic; font-weight: 300; font-size: 18px; color: #F7E01F; }
+  .btt-blanc { color: #FFFFFF; }
+
+  /* Marcadores de contenido pendiente */
+  .btt-pendent { color: #8A6D00; background: #FFF8C7; padding: 0 4px; border-radius: 3px; font-size: 0.9em; }
+  .btt-fons-blau .btt-pendent { color: #06455F; }
+
+  /* ---------- Botones (widget Botón) ---------- */
+  .btt-botons { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .btt-boto { display: inline-block; white-space: nowrap; font-family: "Roboto", Arial, sans-serif; font-weight: 700; font-size: 16px; line-height: 1; text-decoration: none; padding: 16px 28px; border-radius: 40px; border: 2px solid transparent; }
+  .btt-boto-principal { background: #C1142B; color: #FFFFFF !important; border-color: #C1142B; }
+  .btt-boto-principal:hover { background: #8F0F20; border-color: #8F0F20; }
+  .btt-boto-contorn-blanc { background: transparent; color: #FFFFFF !important; border-color: #FFFFFF; }
+  .btt-boto-contorn-blanc:hover { background: #FFFFFF; color: #06455F !important; }
+  .btt-boto-blau { background: #06455F; color: #FFFFFF !important; border-color: #06455F; }
+  .btt-boto-blau:hover { background: #04334A; border-color: #04334A; }
+  .btt-boto-contorn-blau { background: transparent; color: #06455F !important; border-color: #06455F; padding: 10px 20px; font-size: 15px; }
+  .btt-boto-contorn-blau:hover { background: #06455F; color: #FFFFFF !important; }
+
+  /* Enlace de texto (widget Título o Editor de texto con enlace) */
+  .btt-enllac { font-weight: 700; color: #06455F; text-decoration: none; border-bottom: 2px solid #F7E01F; }
+
+  /* Divisor corto (widget Divisor: ancho 40 px, grosor 4 px) */
+  .btt-divisor { width: 40px; height: 4px; border: 0; margin: 0; border-radius: 2px; background: #C1142B; }
+
+  /* Foto (widget Imagen con alto fijo y ajuste «cubrir») */
+  .btt-foto { display: block; width: 100%; object-fit: cover; border-radius: 14px; }
+
+  /* ---------- Cabecera (SOLO VISTA PREVIA: es la cabecera de Astra) ---------- */
+  .btt-capcalera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 12px 20px; background: #FFFFFF; border-bottom: 1px solid #E1EBEF; }
+  .btt-marca { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .btt-nom-club { font-family: "BTT Titols", "Arial Narrow", sans-serif; font-weight: 700; font-size: 17px; line-height: 1.05; color: #06455F; text-transform: uppercase; }
+  /* En móvil, el menú es una fila deslizable debajo del logo */
+  .btt-menu { order: 3; width: 100%; display: flex; gap: 20px; overflow-x: auto; white-space: nowrap; font-weight: 700; font-size: 15px; }
+  .btt-menu a { text-decoration: none; color: #06455F; padding: 4px 0; border-bottom: 2px solid transparent; }
+  .btt-menu a:hover, .btt-menu a.btt-actiu { border-bottom-color: #C1142B; }
+  .btt-capcalera .btt-boto { padding: 10px 18px; font-size: 14px; }
+
+  /* ---------- Hero (Inici) ---------- */
+  /* En Elementor: Fondo > Clásico (imagen, posición centro, tamaño «cubrir»)
+     + Superposición de fondo > Degradado (azul 90 % → 65 % → 30 %, ángulo 90°) */
+  .btt-hero { background: linear-gradient(90deg, rgba(6, 69, 95, 0.9) 0%, rgba(6, 69, 95, 0.65) 60%, rgba(6, 69, 95, 0.3) 100%), #06455F url("imatges/btt-hero-partida-platja-paella.jpg") center / cover no-repeat; min-height: 82vh; display: flex; align-items: center; padding: 72px 20px; }
+  .btt-hero .btt-caixa { gap: 20px; }
+  .btt-hero-text { max-width: 640px; display: flex; flex-direction: column; gap: 20px; }
+
+  /* ---------- Cabecera de página interior (franja azul con título) ---------- */
+  .btt-cap-pagina { padding: 48px 20px; }
+  .btt-cap-pagina .btt-caixa { gap: 14px; }
+  .btt-cap-pagina .btt-text-gran { max-width: 620px; }
+
+  /* ---------- Franja de dades ---------- */
+  .btt-franja { padding: 40px 20px; }
+  .btt-dada { display: flex; flex-direction: column; gap: 6px; padding: 4px 0 4px 16px; border-left: 4px solid #F7E01F; }
+
+  /* ---------- Listas y agenda ---------- */
+  .btt-agenda-linia { border: 0; border-top: 1px solid #D5E3E8; margin: 4px 0; }
+  .btt-llista-enllacos { list-style: none; margin: 0; padding: 0; }
+  .btt-llista-enllacos li { border-bottom: 1px solid rgba(255, 255, 255, 0.25); }
+  .btt-llista-enllacos a { display: block; padding: 14px 0; color: #FFFFFF; text-decoration: none; font-weight: 700; }
+  .btt-llista-clara li { border-bottom: 1px solid #D5E3E8; }
+  .btt-llista-clara a { color: #06455F; }
+  /* Calendario (widget Lista de iconos o filas con Editor de texto) */
+  .btt-calendari-fila { display: flex; flex-direction: column; gap: 2px; padding: 14px 0; border-bottom: 1px solid #D5E3E8; }
+  .btt-data { font-weight: 700; color: #06455F; }
+  /* Subnavegación de la página (widget Botón × n, enlazan a widgets «Ancla de menú») */
+  .btt-subnav { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* ---------- Actualitat ---------- */
+  .btt-noticia-titol { font-family: "BTT Titols", "Arial Narrow", sans-serif; font-weight: 700; font-size: 22px; line-height: 1.15; color: #06455F; text-decoration: none; }
+  .btt-noticia-titol-gran { font-size: 28px; }
+
+
+  /* ---------- Preguntes freqüents (widget Acordeón) ---------- */
+  .btt-acordio { background: #FFFFFF; border-radius: 12px; }
+  .btt-acordio summary { padding: 18px 20px; font-weight: 700; color: #06455F; cursor: pointer; }
+  .btt-acordio p { padding: 0 20px 18px; }
+
+  /* ---------- Xarxes i patrocinadors ---------- */
+  .btt-xarxes { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btt-logos { display: flex; flex-direction: row; flex-wrap: wrap; gap: 12px; }
+  .btt-logo-caixa { flex: 1 1 140px; min-height: 84px; padding: 12px; border: 1px solid #D5E3E8; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; }
+  /* Logo dentro de su caja (widget Imagen: alto máx. 56 px, ajuste «contener») */
+  .btt-logo-img { display: block; max-width: 100%; max-height: 56px; object-fit: contain; }
+  .btt-grup-titol { font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #4A6672; }
+
+  /* ---------- Peu ---------- */
+  .btt-peu { padding: 48px 20px 28px; }
+  .btt-peu a { color: #FFFFFF; text-decoration: none; }
+  .btt-peu-titol { font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #F7E01F; }
+  .btt-peu-baix { font-size: 13px; color: #CFE0E6; border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 18px; }
+
+  /* =========================================================
+     TABLETA (≥ 768 px) — punto de corte "Tableta" de Elementor
+     ========================================================= */
+  @media (min-width: 768px) {
+    .btt-seccio { padding: 72px 32px; }
+    .btt-cap-pagina { padding: 64px 32px; }
+    .btt-titol-1 { font-size: 60px; }
+    .btt-titol-2 { font-size: 42px; }
+    .btt-botons { flex-direction: row; flex-wrap: wrap; align-items: center; }
+    .btt-fila-3 { flex-direction: row; flex-wrap: wrap; }
+    .btt-fila-3 > * { flex: 1 1 calc(50% - 16px); }
+    .btt-franja .btt-fila { flex-direction: row; flex-wrap: wrap; gap: 24px; }
+    .btt-franja .btt-dada { flex: 1 1 calc(50% - 24px); }
+    .btt-calendari-fila { flex-direction: row; gap: 24px; }
+    .btt-calendari-fila > :first-child { flex: 0 0 140px; }
+    .btt-calendari-fila > :nth-child(2) { flex: 1 1 0; }
+    .btt-calendari-fila > :last-child { flex: 0 0 200px; }
+    .btt-capcalera { padding: 14px 32px; }
+    .btt-peu { padding: 56px 32px 28px; }
+  }
+
+  /* =========================================================
+     ESCRITORIO (≥ 1025 px) — Elementor considera escritorio a partir de 1025 px
+     ========================================================= */
+  @media (min-width: 1025px) {
+    .btt-titol-1 { font-size: 72px; }
+    .btt-titol-2 { font-size: 48px; }
+    .btt-cap-pagina { padding: 88px 32px; }
+    .btt-menu { order: 0; width: auto; gap: 28px; overflow: visible; }
+    .btt-fila-3 > * { flex: 1 1 0; }
+    .btt-fila-3 { flex-wrap: nowrap; gap: 20px; }
+    .btt-franja .btt-fila { flex-wrap: nowrap; }
+    .btt-franja .btt-dada { flex: 1 1 0; }
+    /* Dos mitades (imagen | texto). «Invertit» = dirección fila invertida en Elementor */
+    .btt-fila-meitats { flex-direction: row; align-items: center; gap: 56px; }
+    .btt-fila-meitats > * { flex: 1 1 0; }
+    .btt-fila-meitats.btt-invertit { flex-direction: row-reverse; }
+    .btt-fila-competicio { flex-direction: row-reverse; align-items: center; gap: 56px; }
+    .btt-fila-competicio > .btt-targeta { flex: 0 0 56%; padding: 36px; }
+    .btt-fila-competicio > .btt-col { flex: 1 1 0; }
+    .btt-fila-actualitat { flex-direction: row; gap: 24px; }
+    .btt-fila-actualitat > .btt-col:first-child { flex: 0 0 62%; }
+    .btt-fila-actualitat > .btt-col:last-child { flex: 1 1 0; }
+    .btt-fila-capcalera { flex-direction: row; justify-content: space-between; align-items: flex-end; }
+    .btt-fila-crida { flex-direction: row; justify-content: space-between; align-items: center; gap: 40px; }
+    .btt-fila-peu { flex-direction: row; gap: 40px; }
+    .btt-fila-peu > * { flex: 1 1 0; }
+    .btt-fila-peu > *:first-child { flex: 1.4 1 0; }
+  }
+</style>
+</head>
+
+<body class="btt-pagina">
+
+<!-- ======================================================
+     CABECERA · SOLO VISTA PREVIA
+     En la web la pone Astra (menú de WordPress). No se convierte a Elementor.
+     ====================================================== -->
+<header class="btt-capcalera">
+  <a class="btt-marca" href="index.html">
+    <img src="imatges/logos/btt-logo-blau.png" alt="Logotip del Club Esportiu Beach Tennis Torredembarra" width="48" height="48">
+    <span class="btt-nom-club">Beach Tennis<br>Torredembarra</span>
+  </a>
+  <nav class="btt-menu" aria-label="Menú principal">
+    <a class="btt-actiu" aria-current="page" href="index.html">Inici</a>
+    <a href="el-club.html">El club</a>
+    <a href="escola.html">Escola</a>
+    <a href="competicio.html">Competició</a>
+    <a href="actualitat.html">Actualitat</a>
+  </nav>
+  <!-- Secundario a propósito: el botón principal de cada pantalla está en el contenido -->
+  <a class="btt-boto btt-boto-contorn-blau" href="comenca.html#fes-te-soci">Fes-te soci/a</a>
+</header>
+
+<!-- ======================================================
+     1 · HERO
+     Contenedor N1: Fondo > imagen (imatges/btt-hero-partida-platja-paella.jpg)
+     + superposición degradada azul (90 % a la izquierda → 30 % a la derecha, 90°)
+     Sin vídeo de momento (decisión del club).
+     ====================================================== -->
+<section class="btt-hero">
+  <div class="btt-caixa">
+    <div class="btt-hero-text">
+      <!-- Widget Título (h6 / estilo avantítol) -->
+      <p class="btt-avantitol">Club Esportiu Beach Tennis Torredembarra</p>
+      <!-- Widget Título (H1) -->
+      <h1 class="btt-titol-1">Benvingut al teu club de tenis platja</h1>
+      <!-- Widget Editor de texto -->
+      <p class="btt-text-gran btt-blanc">Esport, diversió i comunitat des de Torredembarra, el bressol del tenis platja.</p>
+      <!-- Contenedor N2 (fila) con 2 widgets Botón -->
+      <div class="btt-botons">
+        <a class="btt-boto btt-boto-principal" href="comenca.html">Prova-ho un dijous</a>
+        <a class="btt-boto btt-boto-contorn-blanc" href="escola.html">Descobreix l'escola</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================================================
+     2 · FRANJA DE DADES DEL CLUB
+     Contenedor N1 > Contenedor N2 (fila) > 4 × Contenedor N3 (borde izquierdo amarillo)
+     Cada dato: widget Título (cifra) + widget Editor de texto
+     ====================================================== -->
+<section class="btt-seccio btt-franja btt-fons-clar" aria-label="El club en dades">
+  <div class="btt-caixa">
+    <div class="btt-fila">
+      <div class="btt-dada">
+        <p class="btt-xifra">1974</p>
+        <p class="btt-text-petit">Primers passos per reglamentar el tenis platja, a Torredembarra</p>
+      </div>
+      <div class="btt-dada">
+        <p class="btt-xifra">Cada dijous</p>
+        <p class="btt-text-petit">Partides obertes a la Platja de la Paella</p>
+      </div>
+      <div class="btt-dada">
+        <p class="btt-xifra">Escola</p>
+        <p class="btt-text-petit">Per a tots els nivells, per a socis/es i no socis/es</p>
+      </div>
+      <div class="btt-dada">
+        <p class="btt-xifra">+100</p>
+        <p class="btt-text-petit">Socis i sòcies de totes les edats</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================================================
+     3 · MÉS QUE UN ESPORT
+     Contenedor N1 > Contenedor N2 (fila de 3) > 3 × Contenedor N3 (tarjeta)
+     Tarjeta: Divisor + Título (H3) + Editor de texto
+     ====================================================== -->
+<section class="btt-seccio btt-fons-blanc">
+  <div class="btt-caixa">
+    <div class="btt-col">
+      <h2 class="btt-titol-2">Més que un esport</h2>
+      <p>Activitat física, diversió, comunitat i competició a la sorra.</p>
+    </div>
+    <div class="btt-fila btt-fila-3">
+      <div class="btt-targeta">
+        <hr class="btt-divisor">
+        <h3 class="btt-titol-3">Per començar</h3>
+        <p>No cal experiència ni nivell. Si no tens pala, el club te la deixa.</p>
+      </div>
+      <div class="btt-targeta">
+        <hr class="btt-divisor">
+        <h3 class="btt-titol-3">Per passar-ho bé</h3>
+        <p>Partides socials per conèixer gent i gaudir de la sorra sense cap compromís.</p>
+      </div>
+      <div class="btt-targeta">
+        <hr class="btt-divisor">
+        <h3 class="btt-titol-3">Per competir</h3>
+        <p>Lliga Catalana, Campionat de Catalunya i Campionat d'Espanya: el club competeix i organitza torneigs a la Platja de la Paella.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================================================
+     4 · COM COMENÇAR (recorregut en 3 passos)
+     Contenedor N1 > Contenedor N2 (fila de 3) > 3 × Contenedor N3 (tarjeta blanca)
+     Tarjeta: Título (número) + Título (H3) + Editor de texto [+ Botón en el paso 3]
+     ====================================================== -->
+<section class="btt-seccio btt-fons-clar">
+  <div class="btt-caixa">
+    <div class="btt-col">
+      <h2 class="btt-titol-2">Com començar</h2>
+      <p>Tres passos i ja ets a la sorra.</p>
+    </div>
+    <div class="btt-fila btt-fila-3">
+      <div class="btt-targeta btt-targeta-blanca">
+        <p class="btt-numero-pas">1</p>
+        <h3 class="btt-titol-3">Escriu-nos pel WhatsApp</h3>
+        <p>Cal avisar amb antelació per organitzar les partides: <a href="[URL_WHATSAPP]"><strong>+34 613 381 061</strong></a>.</p>
+      </div>
+      <div class="btt-targeta btt-targeta-blanca">
+        <p class="btt-numero-pas">2</p>
+        <h3 class="btt-titol-3">Vine un dijous a la Platja de la Paella</h3>
+        <p>Partida oberta, sense compromís. El club et deixa la pala.</p>
+      </div>
+      <div class="btt-targeta btt-targeta-blanca">
+        <p class="btt-numero-pas">3</p>
+        <h3 class="btt-titol-3">Apunta't a l'escola o fes-te soci/a</h3>
+        <p>Si t'agrada, continua amb classes o entra a formar part del club.</p>
+        <div class="btt-botons">
+          <a class="btt-boto btt-boto-principal" href="comenca.html#fes-te-soci">Vull apuntar-me</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================================================
+     5 · ESCOLA
+     Contenedor N1 > Contenedor N2 (fila) > N3 imagen | N3 texto
+     Texto: Título (H2) + Editor de texto + Lista de iconos (niveles) + Botón
+     ====================================================== -->
+<section class="btt-seccio btt-fons-blanc" id="escola">
+  <div class="btt-caixa">
+    <div class="btt-fila btt-fila-meitats">
+      <div class="btt-col">
+        <!-- Widget Imagen (alto 360 px, ajuste «cubrir», radio 14 px).
+             PROVISIONAL: no és una classe; substituir quan hi hagi fotos de l'escola -->
+        <img class="btt-foto" style="height: 360px;" src="imatges/btt-escola-explicacio-a-la-sorra.jpg"
+             alt="Un jugador explica una jugada a dues companyes a la sorra de la Platja de la Paella">
+      </div>
+      <div class="btt-col">
+        <h2 class="btt-titol-2">Escola de tenis platja</h2>
+        <p>Classes per a tots els nivells, per a socis/es i no socis/es, amb entrenadors/es titulats amb experiència nacional i internacional.</p>
+        <!-- Widget Lista de iconos (una ficha corta por nivel) -->
+        <div class="btt-col" style="gap: 8px; margin: 4px 0 8px;">
+          <p><strong>Iniciació</strong> · per a qui comença i per a qui vol millorar la base</p>
+          <p><strong>Nivell mitjà/avançat</strong> · per a jugadors/es amb experiència</p>
+          <p><strong>BTT Júnior</strong> · categoria infantil i júnior</p>
+        </div>
+        <div class="btt-botons">
+          <a class="btt-boto btt-boto-blau" href="escola.html">Veure l'escola</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================================================
+     6 · COMPETICIÓ (mini agenda)
+     Contenedor N1 azul > Contenedor N2 (columna en móvil, «fila invertida» en escritorio) > N3 columna | N3 tarjeta blanca
+     Agenda: por torneo, Título (fecha) + Editor de texto, separados por Divisor
+     Columna: Título (H2) + Editor de texto + Lista de iconos con divisores (enlaces)
+     ====================================================== -->
+<section class="btt-seccio btt-fons-blau">
+  <div class="btt-caixa">
+    <div class="btt-fila btt-fila-competicio">
+      <div class="btt-col">
+        <h2 class="btt-titol-2 btt-blanc">Competició</h2>
+        <p class="btt-blanc">Torneigs, quadres, resultats i l'històric del club, tot en un sol lloc.</p>
+        <ul class="btt-llista-enllacos">
+          <li><a href="competicio.html#calendari">Calendari de torneigs →</a></li>
+          <li><a href="competicio.html#historic">Resultats i històric →</a></li>
+          <li><a href="competicio.html#campionat-espanya">Campionat d'Espanya →</a></li>
+        </ul>
+      </div>
+
+      <div class="btt-targeta btt-targeta-blanca">
+        <p class="btt-meta">Pròxims torneigs</p>
+
+        <p class="btt-titol-3"><span class="btt-pendent">[DATA]</span></p>
+        <p>Liga MAPFRE Torredembarra · 5a edició · Platja de la Paella <span class="btt-pendent">[CONFIRMAR]</span></p>
+        <hr class="btt-agenda-linia">
+
+        <p class="btt-titol-3"><span class="btt-pendent">[DATA]</span></p>
+        <p><span class="btt-pendent">[NOM DEL TORNEIG] · [LLOC] · [CATEGORIES]</span></p>
+        <hr class="btt-agenda-linia">
+
+        <p class="btt-titol-3"><span class="btt-pendent">[DATA]</span></p>
+        <p><span class="btt-pendent">[NOM DEL TORNEIG] · [LLOC] · [CATEGORIES]</span></p>
+
+        <div class="btt-botons" style="margin-top: 12px;">
+          <a class="btt-boto btt-boto-principal" href="competicio.html#proxim-torneig">Inscripcions i quadres</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================================================
+     7 · ACTUALITAT DEL CLUB (noticias escritas a mano, no son entradas)
+     Contenedor N1 > N2 cabecera (Título + enlace) y N2 fila > N3 noticia grande | N3 dos noticias
+     Cada noticia: Imagen + Editor de texto (categoría) + Título (H3 con enlace)
+     ====================================================== -->
+<section class="btt-seccio btt-fons-blanc">
+  <div class="btt-caixa">
+    <div class="btt-fila btt-fila-capcalera">
+      <h2 class="btt-titol-2">Actualitat del club</h2>
+      <a class="btt-enllac" href="actualitat.html">Totes les notícies →</a>
+    </div>
+    <div class="btt-fila btt-fila-actualitat">
+      <div class="btt-col">
+        <!-- Widget Imagen (alto 320 px, ajuste «cubrir»). Foto de la web actual -->
+        <img class="btt-foto" style="height: 320px;" src="imatges/btt-noticia-segell-ufec.jpg"
+             alt="Representants del club recullen el Segell d'Entitat Ètica Esportiva al Congrés de Clubs de la UFEC">
+        <p class="btt-meta">Club</p>
+        <h3><a class="btt-noticia-titol btt-noticia-titol-gran" href="actualitat.html">El Beach Tennis Torredembarra rep el Segell d'Entitat Ètica Esportiva de la UFEC</a></h3>
+      </div>
+      <div class="btt-col" style="gap: 12px;">
+        <!-- Widget Imagen. Ilustración que usa la web actual; mejor una foto de la nueva Junta cuando la haya -->
+        <img class="btt-foto" style="height: 150px;" src="imatges/btt-noticia-nova-junta.jpg"
+             alt="Il·lustració d'una papereta entrant en una urna">
+
+        <p class="btt-meta">Club</p>
+        <h3><a class="btt-noticia-titol" href="actualitat.html">Nova Junta Directiva</a></h3>
+
+        <!-- Widget Imagen. PROVISIONAL: foto del Camp. de Catalunya per equips, no d'un dijous -->
+        <img class="btt-foto" style="height: 150px; margin-top: 12px;" src="imatges/btt-partides-obertes-dijous.jpg"
+             alt="Dues jugadores del club amb la pala a la mà a la Platja de la Paella">
+        <p class="btt-meta">Partides obertes</p>
+        <h3><a class="btt-noticia-titol" href="actualitat.html">Cada dijous, partides obertes a la Platja de la Paella</a></h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================================================
+     8 · SEGUEIX-NOS (enlaces, sin feed)
+     Contenedor N1 > N2 fila > Título + widget Iconos sociales
+     ====================================================== -->
+<section class="btt-seccio btt-fons-clar" style="padding-top: 40px; padding-bottom: 40px;">
+  <div class="btt-caixa">
+    <div class="btt-fila btt-fila-capcalera">
+      <h2 class="btt-titol-3" style="font-size: 30px;">Segueix-nos</h2>
+      <div class="btt-xarxes">
+        <a class="btt-boto btt-boto-contorn-blau" href="https://www.instagram.com/beachtennistorredembarra/">Instagram</a>
+        <a class="btt-boto btt-boto-contorn-blau" href="https://www.tiktok.com/@beachtennistorredembarra">TikTok</a>
+        <a class="btt-boto btt-boto-contorn-blau" href="https://www.facebook.com/BTTorredembarra/">Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================================================
+     9 · PATROCINADORS, COL·LABORADORS I ENTITATS
+     Contenedor N1 > por grupo: Título + N2 fila > N3 caja con widget Imagen (logo)
+     ====================================================== -->
+<section class="btt-seccio btt-fons-blanc">
+  <div class="btt-caixa">
+    <h2 class="btt-titol-2">Patrocinadors i col·laboradors</h2>
+
+    <p class="btt-grup-titol">Patrocinadors</p>
+    <div class="btt-logos">
+      <div class="btt-logo-caixa"><img class="btt-logo-img" src="imatges/logos/patrocinador-fortuny.png" alt="Fortuny Serveis Immobiliaris"></div>
+      <div class="btt-logo-caixa"><img class="btt-logo-img" src="imatges/logos/patrocinador-ku-bar.png" alt="KU Bar Baix a Mar"></div>
+    </div>
+
+    <p class="btt-grup-titol">Col·laboradors</p>
+    <div class="btt-logos">
+      <div class="btt-logo-caixa"><img class="btt-logo-img" src="imatges/logos/collaborador-la-terraza.png" alt="La Terraza"></div>
+      <div class="btt-logo-caixa"><img class="btt-logo-img" src="imatges/logos/collaborador-cluber.jpg" alt="Cluber"></div>
+    </div>
+
+    <p class="btt-grup-titol">Federacions i entitats</p>
+    <div class="btt-logos">
+      <div class="btt-logo-caixa"><img class="btt-logo-img" src="imatges/logos/entitat-rfet.jpg" alt="Real Federación Española de Tenis"></div>
+      <div class="btt-logo-caixa"><img class="btt-logo-img" src="imatges/logos/entitat-federacio-catalana-tennis.png" alt="Federació Catalana de Tennis"></div>
+      <div class="btt-logo-caixa"><img class="btt-logo-img" src="imatges/logos/entitat-ajuntament-torredembarra.png" alt="Ajuntament de Torredembarra"></div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- ======================================================
+     PEU (seu social i pistes) · igual en todas las páginas
+     Contenedor N1 azul > N2 fila > 4 × N3 columna (Título + Editor de texto)
+     Línea final: Editor de texto
+     ====================================================== -->
+<footer class="btt-seccio btt-fons-blau btt-peu">
+  <div class="btt-caixa" style="gap: 32px;">
+    <div class="btt-fila btt-fila-peu" style="gap: 28px;">
+      <div class="btt-col">
+        <!-- Widget Imagen: versión del logo para fondo azul (anillo blanco) -->
+        <img src="imatges/logos/btt-logo-fons-blau.png" alt="Logotip del Club Esportiu Beach Tennis Torredembarra" width="76" height="76">
+        <p class="btt-titol-3 btt-blanc">Club Esportiu Beach Tennis Torredembarra</p>
+        <p class="btt-lema">El bressol del tenis platja</p>
+      </div>
+      <div class="btt-col">
+        <p class="btt-peu-titol">Seu social</p>
+        <p class="btt-text-petit">Pavelló Sant Jordi<br>Carrer Rosella s/n<br>43830 Torredembarra</p>
+      </div>
+      <div class="btt-col">
+        <p class="btt-peu-titol">Pistes</p>
+        <p class="btt-text-petit">Zona esportiva de la Platja de la Paella<br>Torredembarra</p>
+        <p class="btt-text-petit"><span class="btt-pendent">[CONFIRMAR: adreça exacta i enllaç al mapa]</span></p>
+      </div>
+      <div class="btt-col">
+        <p class="btt-peu-titol">Contacte</p>
+        <p class="btt-text-petit">
+          Telèfon i WhatsApp<br><a href="[URL_WHATSAPP]"><strong>+34 613 381 061</strong></a><br>
+          <a href="mailto:info@beachtennistorredembarra.com">info@beachtennistorredembarra.com</a>
+        </p>
+      </div>
+    </div>
+    <p class="btt-peu-baix">
+      © Club Esportiu Beach Tennis Torredembarra ·
+      <a href="[URL_AVIS_LEGAL]">Avís legal</a> ·
+      <a href="[URL_PRIVACITAT]">Política de privacitat</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
